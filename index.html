@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سعر الذهب اليوم — عيار 21</title>
+<style>
+  :root {
+    color-scheme: light;
+    --paper: #f6f1e4;
+    --card: #fffdf8;
+    --card-edge: #fffefb;
+    --ink: #241b10;
+    --ink-dim: #6f6047;
+    --ink-faint: #a3936f;
+    --line: #e2d6b8;
+    --line-soft: #ece2c9;
+    --gold: #a97a2c;
+    --gold-strong: #7c5720;
+    --gold-wash: #f1e2bd;
+    --err: #a4392a;
+    --err-wash: #f8e7de;
+    --shadow: 0 24px 48px -24px rgba(76, 58, 15, 0.35);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --paper: #14100a;
+      --card: #1d170f;
+      --card-edge: #241d13;
+      --ink: #f1e6d2;
+      --ink-dim: #a9997a;
+      --ink-faint: #6f6249;
+      --line: #3a2f1e;
+      --line-soft: #2c2417;
+      --gold: #d9ab52;
+      --gold-strong: #f0c675;
+      --gold-wash: #35291368;
+      --err: #e2897a;
+      --err-wash: #3a231d;
+      --shadow: 0 24px 48px -24px rgba(0, 0, 0, 0.6);
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --paper: #14100a;
+    --card: #1d170f;
+    --card-edge: #241d13;
+    --ink: #f1e6d2;
+    --ink-dim: #a9997a;
+    --ink-faint: #6f6249;
+    --line: #3a2f1e;
+    --line-soft: #2c2417;
+    --gold: #d9ab52;
+    --gold-strong: #f0c675;
+    --gold-wash: #35291368;
+    --err: #e2897a;
+    --err-wash: #3a231d;
+    --shadow: 0 24px 48px -24px rgba(0, 0, 0, 0.6);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+      radial-gradient(1200px 600px at 50% -10%, var(--gold-wash), transparent 60%),
+      var(--paper);
+    color: var(--ink);
+    font-family: "Segoe UI", Tahoma, "Dubai", Arial, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 18px;
+  }
+
+  .page {
+    width: 100%;
+    max-width: 430px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .eyebrow {
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    color: var(--ink-dim);
+    text-align: center;
+  }
+
+  .ticket {
+    width: 100%;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+
+  .ticket-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 22px 24px 18px;
+    border-bottom: 1px dashed var(--line);
+    background: var(--card-edge);
+  }
+
+  .mark {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    flex: none;
+    background: conic-gradient(from 220deg, var(--gold), var(--gold-strong), var(--gold));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: inset 0 0 0 3px var(--card), inset 0 0 0 4px var(--gold);
+  }
+  .mark::after {
+    content: "٢١";
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--card);
+  }
+
+  .title-block { text-align: start; }
+  .title-block h1 {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+    text-wrap: balance;
+  }
+  .title-block p {
+    margin: 2px 0 0;
+    font-size: 0.8rem;
+    color: var(--ink-dim);
+  }
+
+  .date-stamp {
+    font-family: ui-serif, Georgia, "Times New Roman", serif;
+    font-variant-numeric: tabular-nums;
+    font-size: 0.8rem;
+    color: var(--ink-dim);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 4px 10px;
+    white-space: nowrap;
+  }
+
+  .prices {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .stat {
+    padding: 26px 16px 22px;
+    text-align: center;
+  }
+  .stat + .stat { border-inline-start: 1px dashed var(--line); }
+  .stat .k {
+    font-size: 0.74rem;
+    color: var(--ink-dim);
+    margin-bottom: 8px;
+  }
+  .stat .v {
+    font-family: ui-serif, Georgia, "Times New Roman", serif;
+    font-variant-numeric: tabular-nums;
+    font-size: 1.9rem;
+    line-height: 1.1;
+    color: var(--gold-strong);
+  }
+  .stat .u {
+    display: block;
+    font-size: 0.72rem;
+    color: var(--ink-faint);
+    margin-top: 4px;
+  }
+
+  .ticket-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 24px 18px;
+    border-top: 1px dashed var(--line);
+    font-size: 0.78rem;
+    color: var(--ink-dim);
+  }
+  .ticket-foot .weekday { font-weight: 600; color: var(--ink); }
+
+  #status {
+    padding: 10px 16px;
+    margin: 0 24px 18px;
+    border-radius: 10px;
+    font-size: 0.82rem;
+    text-align: center;
+    display: none;
+  }
+  #status.show { display: block; }
+  #status.loading { background: var(--line-soft); color: var(--ink-dim); }
+  #status.error { background: var(--err-wash); color: var(--err); }
+  #status.success { background: var(--line-soft); color: var(--gold-strong); }
+
+  .actions {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  #fetchBtn {
+    width: 100%;
+    background: linear-gradient(135deg, var(--gold), var(--gold-strong));
+    color: #fffaf0;
+    border: none;
+    padding: 14px 20px;
+    border-radius: 14px;
+    font-size: 1rem;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    box-shadow: 0 10px 24px -10px rgba(124, 87, 32, 0.6);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+  }
+  #fetchBtn:hover { filter: brightness(1.05); }
+  #fetchBtn:active { transform: translateY(1px); }
+  #fetchBtn:disabled { opacity: 0.65; cursor: progress; filter: none; }
+  #fetchBtn:focus-visible { outline: 2px solid var(--gold-strong); outline-offset: 3px; }
+
+  .source-link {
+    color: var(--ink-dim);
+    font-size: 0.8rem;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+  }
+  .source-link:hover { color: var(--gold-strong); border-color: currentColor; }
+  .source-link:focus-visible { outline: 2px solid var(--gold-strong); outline-offset: 3px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    #fetchBtn { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <div class="eyebrow">أسعار الذهب في السوق السعودي</div>
+
+  <div class="ticket">
+    <div class="ticket-head">
+      <div class="mark" aria-hidden="true"></div>
+      <div class="title-block">
+        <h1>جرام الذهب — عيار 21</h1>
+        <p>بيع مستعمل مقابل شراء جديد</p>
+      </div>
+      <div class="date-stamp" id="valDate">— / — / —</div>
+    </div>
+
+    <div class="prices">
+      <div class="stat">
+        <div class="k">سعر البيع</div>
+        <div class="v" id="valSell">—</div>
+        <span class="u">ريال / جرام</span>
+      </div>
+      <div class="stat">
+        <div class="k">سعر الشراء</div>
+        <div class="v" id="valBuy">—</div>
+        <span class="u">ريال / جرام</span>
+      </div>
+    </div>
+
+    <div id="status"></div>
+
+    <div class="ticket-foot">
+      <span>اليوم: <span class="weekday" id="valDay">—</span></span>
+      <span>المصدر: saudigoldprice.com</span>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button id="fetchBtn" type="button">جلب سعر الذهب الآن</button>
+    <a class="source-link" href="https://saudigoldprice.com/" target="_blank" rel="noopener">فتح الموقع الأصلي مباشرة ↗</a>
+  </div>
+</div>
+
+<script>
+const SOURCE_URL = "https://saudigoldprice.com/";
+// المتصفح يمنع قراءة محتوى موقع خارجي مباشرة (سياسة CORS)، لذلك نمرّ عبر خدمة وسيطة تجلب الصفحة نيابة عنا.
+const PROXIES = [
+  url => "https://api.allorigins.win/raw?url=" + encodeURIComponent(url),
+  url => "https://api.codetabs.com/v1/proxy?quest=" + encodeURIComponent(url),
+];
+
+const btn = document.getElementById("fetchBtn");
+const statusEl = document.getElementById("status");
+
+async function fetchSourceHtml() {
+  let lastError;
+  for (const buildProxyUrl of PROXIES) {
+    try {
+      const res = await fetch(buildProxyUrl(SOURCE_URL), { cache: "no-store" });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const html = await res.text();
+      if (html && html.includes("divTable")) return html;
+      throw new Error("محتوى غير متوقع من الخدمة الوسيطة");
+    } catch (err) {
+      lastError = err;
+    }
+  }
+  throw lastError || new Error("تعذّر الوصول للموقع");
+}
+
+function extractPrices(html) {
+  const doc = new DOMParser().parseFromString(html, "text/html");
+  const tables = Array.from(doc.querySelectorAll(".divTable"));
+
+  const targetTable = tables.find(t => {
+    const firstHead = t.querySelector(".divTableHead");
+    return firstHead && firstHead.textContent.trim() === "أسعار البيع و الشراء";
+  });
+  if (!targetTable) throw new Error("لم يتم العثور على جدول أسعار البيع والشراء");
+
+  const heads = targetTable.querySelectorAll(".divTableRow:first-child .divTableHead");
+  const dateText = heads.length >= 3 ? heads[2].textContent.trim() : "";
+
+  const rows = targetTable.querySelectorAll(".divTableRow");
+  let sell = null, buy = null;
+  rows.forEach(row => {
+    const cells = row.querySelectorAll(".divTableCell");
+    if (cells.length >= 3 && cells[0].textContent.trim() === "عيار 21") {
+      sell = cells[1].textContent.trim();
+      buy = cells[2].textContent.trim();
+    }
+  });
+  if (sell === null || buy === null) throw new Error("لم يتم العثور على بيانات عيار 21");
+
+  return { dateText, sell, buy };
+}
+
+function arabicWeekday(dateText) {
+  // التاريخ في الموقع بصيغة yyyy/mm/dd
+  const parts = dateText.split("/").map(Number);
+  if (parts.length !== 3 || parts.some(isNaN)) return "";
+  const [y, m, d] = parts;
+  const date = new Date(y, m - 1, d);
+  try {
+    return new Intl.DateTimeFormat("ar-SA", { weekday: "long" }).format(date);
+  } catch (e) {
+    return "";
+  }
+}
+
+function setStatus(text, kind) {
+  statusEl.textContent = text;
+  statusEl.className = text ? "show " + kind : "";
+}
+
+async function run() {
+  btn.disabled = true;
+  setStatus("جاري الجلب من الموقع...", "loading");
+
+  try {
+    const html = await fetchSourceHtml();
+    const { dateText, sell, buy } = extractPrices(html);
+    const weekday = arabicWeekday(dateText);
+
+    document.getElementById("valDay").textContent = weekday || "—";
+    document.getElementById("valDate").textContent = dateText || "—";
+    document.getElementById("valSell").textContent = sell;
+    document.getElementById("valBuy").textContent = buy;
+
+    setStatus("تم التحديث بنجاح", "success");
+  } catch (err) {
+    setStatus("تعذّر الجلب تلقائيًا (" + err.message + "). جرّب الرابط أدناه.", "error");
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+btn.addEventListener("click", run);
+</script>
+</body>
+</html>
