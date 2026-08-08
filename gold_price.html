@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سعر الذهب اليوم - السعودية</title>
+<style>
+  :root {
+    --gold: #b8860b;
+    --gold-light: #f4e4bc;
+    --bg: #fdfaf3;
+    --text: #2b2b2b;
+    --muted: #6b6b6b;
+    --card: #ffffff;
+    --border: #e6dcc3;
+    --green: #1a7f37;
+    --red: #b42318;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Tahoma", "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(180deg, var(--bg), #f7f1e3);
+    color: var(--text);
+    margin: 0;
+    padding: 24px 16px 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+  }
+  h1 {
+    font-size: 1.5rem;
+    color: var(--gold);
+    margin-bottom: 4px;
+    text-align: center;
+  }
+  .subtitle {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-bottom: 24px;
+    text-align: center;
+  }
+  #fetchBtn {
+    background: linear-gradient(135deg, #d4af37, #b8860b);
+    color: #fff;
+    border: none;
+    padding: 14px 32px;
+    border-radius: 999px;
+    font-size: 1.05rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(184, 134, 11, 0.35);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  #fetchBtn:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(184, 134, 11, 0.45); }
+  #fetchBtn:active { transform: translateY(0); }
+  #fetchBtn:disabled { opacity: 0.6; cursor: wait; transform: none; }
+
+  .source-link {
+    display: inline-block;
+    margin-top: 12px;
+    color: var(--gold);
+    font-size: 0.85rem;
+    text-decoration: none;
+  }
+  .source-link:hover { text-decoration: underline; }
+
+  #status {
+    margin-top: 18px;
+    color: var(--muted);
+    font-size: 0.9rem;
+    min-height: 1.2em;
+    text-align: center;
+  }
+  #status.error { color: var(--red); }
+
+  #result {
+    margin-top: 24px;
+    width: 100%;
+    max-width: 420px;
+    display: none;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px 24px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+  }
+  .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .row:last-child { border-bottom: none; }
+  .label { color: var(--muted); font-size: 0.9rem; }
+  .value { font-weight: bold; font-size: 1rem; }
+  .value.price { color: var(--gold); font-size: 1.15rem; }
+  .karat-badge {
+    display: inline-block;
+    background: var(--gold-light);
+    color: #7a5c00;
+    padding: 3px 12px;
+    border-radius: 999px;
+    font-weight: bold;
+    font-size: 0.85rem;
+  }
+</style>
+</head>
+<body>
+
+  <h1>سعر جرام الذهب عيار 21</h1>
+  <div class="subtitle">أسعار البيع والشراء من موقع Saudi Gold Price</div>
+
+  <button id="fetchBtn">جلب سعر الذهب الآن</button>
+  <a class="source-link" href="https://saudigoldprice.com/" target="_blank" rel="noopener">فتح الموقع الأصلي ↗</a>
+
+  <div id="status"></div>
+
+  <div id="result">
+    <div class="card">
+      <div class="row"><span class="label">اليوم</span><span class="value" id="valDay">-</span></div>
+      <div class="row"><span class="label">التاريخ</span><span class="value" id="valDate">-</span></div>
+      <div class="row"><span class="label">العيار</span><span class="value"><span class="karat-badge">عيار 21</span></span></div>
+      <div class="row"><span class="label">سعر البيع (مستعمل)</span><span class="value price" id="valSell">-</span></div>
+      <div class="row"><span class="label">سعر الشراء (جديد)</span><span class="value price" id="valBuy">-</span></div>
+    </div>
+  </div>
+
+<script>
+const SOURCE_URL = "https://saudigoldprice.com/";
+// المتصفح يمنع قراءة محتوى موقع خارجي مباشرة (سياسة CORS)، لذلك نمرّ عبر خدمة وسيطة تجلب الصفحة نيابة عنا.
+const PROXIES = [
+  url => "https://api.allorigins.win/raw?url=" + encodeURIComponent(url),
+  url => "https://api.codetabs.com/v1/proxy?quest=" + encodeURIComponent(url),
+];
+
+const btn = document.getElementById("fetchBtn");
+const statusEl = document.getElementById("status");
+const resultEl = document.getElementById("result");
+
+async function fetchSourceHtml() {
+  let lastError;
+  for (const buildProxyUrl of PROXIES) {
+    try {
+      const res = await fetch(buildProxyUrl(SOURCE_URL), { cache: "no-store" });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const html = await res.text();
+      if (html && html.includes("divTable")) return html;
+      throw new Error("محتوى غير متوقع من الخدمة الوسيطة");
+    } catch (err) {
+      lastError = err;
+    }
+  }
+  throw lastError || new Error("تعذّر الوصول للموقع");
+}
+
+function extractPrices(html) {
+  const doc = new DOMParser().parseFromString(html, "text/html");
+  const tables = Array.from(doc.querySelectorAll(".divTable"));
+
+  const targetTable = tables.find(t => {
+    const firstHead = t.querySelector(".divTableHead");
+    return firstHead && firstHead.textContent.trim() === "أسعار البيع و الشراء";
+  });
+  if (!targetTable) throw new Error("لم يتم العثور على جدول أسعار البيع والشراء");
+
+  const heads = targetTable.querySelectorAll(".divTableRow:first-child .divTableHead");
+  const dateText = heads.length >= 3 ? heads[2].textContent.trim() : "";
+
+  const rows = targetTable.querySelectorAll(".divTableRow");
+  let sell = null, buy = null;
+  rows.forEach(row => {
+    const cells = row.querySelectorAll(".divTableCell");
+    if (cells.length >= 3 && cells[0].textContent.trim() === "عيار 21") {
+      sell = cells[1].textContent.trim();
+      buy = cells[2].textContent.trim();
+    }
+  });
+  if (sell === null || buy === null) throw new Error("لم يتم العثور على بيانات عيار 21");
+
+  return { dateText, sell, buy };
+}
+
+function arabicWeekday(dateText) {
+  // التاريخ في الموقع بصيغة yyyy/mm/dd
+  const parts = dateText.split("/").map(Number);
+  if (parts.length !== 3 || parts.some(isNaN)) return "";
+  const [y, m, d] = parts;
+  const date = new Date(y, m - 1, d);
+  try {
+    return new Intl.DateTimeFormat("ar-SA", { weekday: "long" }).format(date);
+  } catch (e) {
+    return "";
+  }
+}
+
+async function run() {
+  btn.disabled = true;
+  statusEl.classList.remove("error");
+  statusEl.textContent = "جاري الجلب من الموقع...";
+  resultEl.style.display = "none";
+
+  try {
+    const html = await fetchSourceHtml();
+    const { dateText, sell, buy } = extractPrices(html);
+    const weekday = arabicWeekday(dateText);
+
+    document.getElementById("valDay").textContent = weekday || "-";
+    document.getElementById("valDate").textContent = dateText || "-";
+    document.getElementById("valSell").textContent = sell + " ريال";
+    document.getElementById("valBuy").textContent = buy + " ريال";
+
+    resultEl.style.display = "block";
+    statusEl.textContent = "تم التحديث بنجاح ✅";
+  } catch (err) {
+    statusEl.classList.add("error");
+    statusEl.textContent = "تعذّر جلب البيانات تلقائيًا (" + err.message + "). يمكنك فتح الموقع مباشرة من الرابط أعلاه.";
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+btn.addEventListener("click", run);
+</script>
+</body>
+</html>
